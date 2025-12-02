@@ -26,10 +26,6 @@ class CryptoConverter:
         quote_key = quote.strip().lower()
         base_key = base.strip().lower()
 
-        # Проверка на правильные валюты
-
-        if quote_ticker == base_ticker:
-            raise ConvertionException(f'С головой всё в порядке? На одну и ту же валюту {base} да зачем конверировать. ')
 
         # Получаем тикеры валют
 
@@ -38,6 +34,11 @@ class CryptoConverter:
             base_ticker = normalized_keys[base_key]
         except KeyError as e:
             raise ConvertionException(f'Короче не вышло обработать данную валюту {e.args[0]}')
+
+            # Проверка на одинаковые валюты
+
+        if quote_ticker == base_ticker:
+            raise ConvertionException(f'С головой всё в порядке? На одну и ту же валюту {base} да зачем конверировать. ')
 
         try:
             amount = float(amount)
@@ -70,7 +71,7 @@ def help(message: telebot.types.Message):
     text = (
                "Чтобы начать работу введите команду боту в следующем формате: \n"
     "<имя валюты, лее (с утра мне голову не делай, пиши давай> <в какую валюту перевести, да, давай быстрее сказал уже> <количество переводимой валюты, меньше ляма принимать не буду, ладно шучу я так, не сердись, только 0 не вводи>\n\n"
-    "Чтобы брат все команды ты с кайфом посмотрел, вот команда: /values"
+    "Чтобы брат все валюты ты с кайфом посмотрел, вот команда: /values \n"
     "Пример: Доллар Рубль 100\n"
     )
     bot.reply_to(message, text)
